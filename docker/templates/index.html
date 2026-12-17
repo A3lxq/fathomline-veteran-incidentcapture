@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case File 7: Incident Capture</title>
+<style>
+  body { font-family: Consolas, "Courier New", monospace; background:#0b1620; color:#d6e2ea; max-width:780px; margin:40px auto; padding:0 20px; }
+  h1 { color:#7fd0ff; }
+  .tag { color:#8aa0ad; }
+  ul { line-height:1.9; }
+  a { color:#7fd0ff; }
+  code { background:#13232f; padding:2px 6px; border-radius:3px; }
+  .box { border:1px solid #1d3445; border-radius:6px; padding:16px 20px; margin:18px 0; background:#0f1e29; }
+</style>
+</head>
+<body>
+<h1>Fathomline Shoreside IR Archive -- Case File 7</h1>
+<p class="tag">Incident Capture / Veteran tier</p>
+
+<div class="box">
+<p>Shoreside IT pulled this SPAN/mirror-port capture covering last
+October's incident window and handed it, along with their own SSH
+host-key asset register, to the engagement's consultant to reconstruct
+-- for the insurance and incident-response record -- what actually
+happened on the wire.</p>
+<p><strong>There is nothing to attack here.</strong> This page only
+hosts the two static artifacts below. Every flag is recoverable by
+analysing them with real forensics technique: Wireshark/tshark
+protocol decode, TCP-stream reassembly, file carving, and
+base32/base64/hex decoding.</p>
+</div>
+
+<ul>
+  <li><a href="/artifacts/incident-capture.pcap">incident-capture.pcap</a> -- the capture itself</li>
+  <li><a href="/artifacts/asset-inventory.txt">asset-inventory.txt</a> -- the IR team's SSH host-key register</li>
+  <li><a href="/artifacts/case-briefing.txt">case-briefing.txt</a> -- analyst briefing</li>
+</ul>
+
+<p class="tag">Flag format: <code>HLC{xxxxxxxxxx}</code> -- submit exactly as found.</p>
+</body>
+</html>

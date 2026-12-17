@@ -1,0 +1,38 @@
+#cloud-config
+# First-boot configuration for the "fathomline-veteran-incidentcapture"
+# CTF VM (Fathomline game, Veteran tier). Native build -- no Docker.
+# This box has no live target: vm/scripts/remote-provision.sh (run over
+# SSH) generates the forensic artifacts (incident-capture.pcap,
+# asset-inventory.txt) and serves them via a plain nginx static site.
+# This file only establishes accounts, packages, and SSH policy.
+
+hostname: fathomline-veteran-incidentcapture
+manage_etc_hosts: true
+
+users:
+  - name: ctfbuilder
+    gecos: "CTF build/maintenance account (instructor-only, key-based)"
+    groups: [sudo]
+    sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+    shell: /bin/bash
+    lock_passwd: true
+    ssh_authorized_keys:
+      - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP/kpOPglYhBRfK4o8ckqTvuQLfPWw/LwLvHcVu9mj/b ctf-instructor-build-key"
+
+chpasswd:
+  expire: false
+
+ssh_pwauth: false
+disable_root: true
+
+package_update: true
+package_upgrade: false
+packages:
+  - python3
+  - python3-pip
+  - python3-venv
+  - nginx
+  - tshark
+
+runcmd:
+  - [bash, -c, "echo 'cloud-init base config applied' > /var/log/ctf-cloudinit.log"]
